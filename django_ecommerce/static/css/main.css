@@ -1,0 +1,64 @@
+/* static/css/main.css */
+
+body{
+	background-color: hsl(0, 0%, 98%);
+}
+
+h1,h2,h3,h4,h5,h6{
+	color:hsl(0, 0%, 30%);
+}
+
+/* Used in cart.html and checkout.html to contain sections */
+.box-element{
+	box-shadow:hsl(0, 0%, 80%) 0 0 16px;
+	background-color: #fff;
+	border-radius: 4px;
+	padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Used for items in the cart and checkout lists */
+.cart-row{
+	display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ececec;
+}
+
+/* Styling for quantity text */
+.quantity{
+	display: inline-block;
+	font-weight: 700;
+	padding-right:10px;
+    margin-bottom: 0; /* Override Bootstrap p margin */
+}
+
+/* Styling for the up/down arrows in cart */
+.chg-quantity{
+	width: 15px;
+	cursor: pointer;
+	display: block;
+	transition:.1s;
+}
+
+.chg-quantity:hover{
+	opacity: .6;
+}
+
+/* Styling for images inside cart rows */
+.row-image{
+	width: 80px;
+    height: auto;
+	box-shadow:hsl(0, 0%, 80%) 0 0 5px;
+	border-radius: 4px;
+}
+
+/* Ensuring Bootstrap cards on the store page behave nicely */
+.card {
+    transition: transform .2s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}

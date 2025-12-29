@@ -1,0 +1,47 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="box-element bg-white p-4 shadow-sm mb-4">
+            <a  class="btn btn-outline-dark" href="{% url 'store' %}">&#x2190; Continue Shopping</a>
+            <br>
+            <br>
+            <table class="table">
+                <tr>
+                    <th><h5>Items: <strong>{{order.get_cart_items}}</strong></h5></th>
+                    <th><h5>Total:<strong> ${{order.get_cart_total|floatformat:2}}</strong></h5></th>
+                    <th>
+                        <a  style="float:right; margin:5px;" class="btn btn-success" href="{% url 'checkout' %}">Checkout</a>
+                    </th>
+                </tr>
+            </table>
+        </div>
+
+        <div class="box-element bg-white p-4 shadow-sm">
+            <div class="cart-row d-flex align-items-center border-bottom py-3 font-weight-bold">
+                <div style="flex:2">Product</div>
+                <div style="flex:1">Price</div>
+                <div style="flex:1">Quantity</div>
+                <div style="flex:1">Total</div>
+            </div>
+            {% for item in items %}
+            <div class="cart-row d-flex align-items-center border-bottom py-3">
+                <div style="flex:2"><img class="row-image" src="{{item.product.imageURL}}" style="width: 80px;"></div>
+                <div style="flex:1"><p>{{item.product.name}}</p></div>
+                <div style="flex:1"><p>${{item.product.price|floatformat:2}}</p></div>
+                <div style="flex:1">
+                    <div class="quantity d-flex">
+                        <img data-product="{{item.product.id}}" data-action="remove" class="chg-quantity update-cart me-2" src="{% static  'images/arrow-down.png' %}">
+                        <p class="quantity font-weight-bold">{{item.quantity}}</p>
+                        <img data-product="{{item.product.id}}" data-action="add" class="chg-quantity update-cart ms-2" src="{% static  'images/arrow-up.png' %}">
+                    </div>
+                </div>
+                <div style="flex:1"><p>${{item.get_total|floatformat:2}}</p></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock content %}
